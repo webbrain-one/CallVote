@@ -28,6 +28,8 @@ namespace Arechi.CallVote.Commands.VoteCommands
         {
             var airdropNodeIds = LevelNodes.nodes.Where(n => n.type == ENodeType.AIRDROP).Cast<AirdropNode>().Select(n => n.id).ToArray();
 
+            if (airdropNodeIds.Length == 0) return;
+
             foreach (var player in Provider.clients.Select(UnturnedPlayer.FromSteamPlayer))
             {
                 int index = random.Next(airdropNodeIds.Length);
